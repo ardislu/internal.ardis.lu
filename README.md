@@ -41,3 +41,7 @@ svgo --multipass --precision 5 public/logo.svg
 See:
 - [oxipng](https://github.com/oxipng/oxipng)
 - [svgo](https://github.com/svg/svgo)
+
+## Cache
+
+Increment `cacheName` in `public/sw.js` when fonts or icons change. The service worker serves these files from cache and checks the network first for the page, scripts, styles, manifest and config.

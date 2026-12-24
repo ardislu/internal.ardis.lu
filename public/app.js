@@ -190,6 +190,7 @@ try {
   const response = await fetch('config.json', { cache: 'no-cache' });
   if (!response.ok) { throw new Error(`config.json returned HTTP ${response.status}`); }
   render(await response.json());
+  navigator.serviceWorker?.register('sw.js').catch(console.error);
 }
 catch (error) {
   required('[role="status"]').textContent = 'Could not load the directory. Check config.json and reload.';
