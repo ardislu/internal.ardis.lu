@@ -1,0 +1,43 @@
+{
+  "title": "internal.ardis.lu",
+  "tailnet": "lab.example.com",
+  "machines": [
+    {
+      "name": "web-01",
+      "ipv6": "2001:db8::10",
+      "ipv4": "192.0.2.10",
+      "tailscale": "100.64.0.10",
+      "internal": "10.0.0.10"
+    },
+    {
+      "name": "storage-01",
+      "tailscale": "100.64.0.20",
+      "internal": "10.0.0.20"
+    }
+  ],
+  "providers": [
+    { "name": "Example Cloud", "abbr": "EC", "url": "https://console.example.com/" }
+  ],
+  "groups": [
+    {
+      "name": "Cameras",
+      "icon": "camera",
+      "items": [
+        { "name": "Front Door", "subtitle": "Main entrance", "url": "https://camera.lab.example.com/", "tags": ["offline"] }
+      ]
+    },
+    {
+      "name": "web-01",
+      "items": [
+        { "name": "Status", "subtitle": "Service health", "url": "https://status.example.com/", "tags": ["public"], "quick": 1 },
+        { "name": "Legacy Wiki", "subtitle": "Read-only archive", "url": "https://web-01.lab.example.com:8443/", "tags": ["deprecated"] }
+      ]
+    },
+    {
+      "name": "storage-01",
+      "items": [
+        { "name": "Files", "subtitle": "Shared storage", "url": "https://storage-01.lab.example.com/", "quick": 2 }
+      ]
+    }
+  ]
+}

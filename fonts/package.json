@@ -1,0 +1,11 @@
+{
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@ot-builder/io-bin-name": "1.8.1",
+    "@ot-builder/io-bin-sfnt": "1.8.1",
+    "harfbuzzjs": "1.6.4",
+    "subset-font": "2.10.0",
+    "wawoff2": "2.0.1"
+  }
+}

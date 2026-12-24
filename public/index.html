@@ -3,16 +3,108 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f1f2f4">
   <title>internal.ardis.lu</title>
+  <meta name="description" content="Look up machine addresses and open cloud consoles and internal services.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="logo.svg">
+  <link rel="apple-touch-icon" href="logo_maskable.png">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preload" href="config.json" as="fetch" crossorigin>
+  <link rel="preload" href="inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="raleway.woff2" as="font" type="font/woff2" crossorigin>
+  <script type="module" src="app.js"></script>
 </head>
 <body>
+  <svg hidden xmlns="http://www.w3.org/2000/svg">
+    <symbol id="clipboard" viewBox="0 0 24 24">
+      <rect x="8" y="8" width="13" height="13" rx="2"/>
+      <path d="M15 5V4a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h1"/>
+    </symbol>
+    <symbol id="wifi-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <path d="M2 2l20 20M2 8q1.5-1.3 3.5-2M9 4.3Q16 3 22 8M5 12q2-1.8 4.5-2.3M14 9.6q3 .6 5 2.4M8.5 16q3.5-3 7 0M12 20h.01"/>
+    </symbol>
+    <symbol id="tag-offline" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9"/>
+      <path d="M6 6l12 12"/>
+    </symbol>
+    <symbol id="tag-public" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="10"/>
+      <ellipse cx="12" cy="12" rx="4" ry="10"/>
+      <path d="M2 12h20"/>
+    </symbol>
+    <symbol id="tag-deprecated" viewBox="0 0 24 24">
+      <path d="M12 2L1 22h22ZM12 9v5m0 3v.2"/>
+    </symbol>
+    <symbol id="server" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" d="M4 2h16q2 0 2 2v5q0 2-2 2H4q-2 0-2-2V4q0-2 2-2M18 5v3h2V5zm-4 0v3h2V5zM4 13h16q2 0 2 2v5q0 2-2 2H4q-2 0-2-2v-5q0-2 2-2m14 3v3h2v-3zm-4 0v3h2v-3z"/>
+    </symbol>
+    <symbol id="camera" viewBox="0 0 24 24">
+      <path fill-rule="evenodd" d="M2 6h5l2-3h6l2 3h5q2 0 2 2v11q0 2-2 2H2q-2 0-2-2V8q0-2 2-2M8 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/>
+    </symbol>
+    <symbol id="star" viewBox="0 0 24 24">
+      <path stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M12 1l3.4 7 7.6 1-5.5 5.4 1.3 7.6-6.8-3.6L5.2 22l1.3-7.6L1 9l7.6-1Z"/>
+    </symbol>
+  </svg>
+  <header>
+    <div>
+      <h1></h1>
+      <button id="offline-button" hidden aria-label="Offline details" commandfor="offline" command="toggle-popover">
+        <svg aria-hidden="true"><use href="#wifi-off"/></svg>
+      </button>
+      <output id="offline" hidden>
+        <svg aria-hidden="true"><use href="#wifi-off"/></svg>
+        You’re offline. Links may fail.
+      </output>
+      <button id="theme" title="Dark mode" aria-label="Dark mode">
+        <svg viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 0a10 10 0 1 0 0 20 10 10 0 1 0 0-20m0 3a7 7 0 0 1 0 14Z"/></svg>
+      </button>
+    </div>
+  </header>
   <main>
-    <h1>internal.ardis.lu</h1>
-    <h2>Internal services</h2>
-    <ul>
-      <li><a href="https://status.example.com/">Status</a></li>
-      <li><a href="https://storage-01.lab.example.com/">Files</a></li>
-    </ul>
+    <template>
+      <button type="button" class="copy" title="Copy to clipboard">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <use href="#clipboard"/>
+          <path class="check" d="M3 12l6 6L21 6" stroke-linecap="round" stroke-linejoin="round" stroke-width="3"/>
+        </svg>
+      </button>
+    </template>
+    <output id="copy-status"></output>
+    <h2 id="machines"><svg aria-hidden="true"><use href="#server"/></svg>Machine Reference</h2>
+    <article>
+      <div tabindex="0" role="region" aria-labelledby="machines">
+        <table aria-labelledby="machines">
+          <thead><tr>
+            <th scope="col">Machine Name</th><th scope="col">HTTPS Alias</th>
+            <th scope="col">Public IPv6</th><th scope="col">Public IPv4</th>
+            <th scope="col">Tailscale IP</th><th scope="col">Internal IP</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="mobile-machines" class="mobile-reference"></div>
+    </article>
+    <h2 id="providers">
+      <svg aria-hidden="true" viewBox="0 0 24 24">
+        <path d="M6 20a5.5 5.5 0 0 1-1-10.9A7 7 0 0 1 18.7 8 6 6 0 0 1 18 20Z"/>
+      </svg>
+      Cloud Service Providers
+    </h2>
+    <article>
+      <div tabindex="0" role="region" aria-labelledby="providers">
+        <table aria-labelledby="providers">
+          <thead><tr>
+            <th scope="col">Provider Name</th><th scope="col">Abbreviation</th><th scope="col">Console URL</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <div id="mobile-providers" class="mobile-reference"></div>
+    </article>
+    <div id="groups"></div>
+    <p role="status"></p>
+    <noscript>Enable JavaScript to load the directory.</noscript>
   </main>
 </body>
 </html>
