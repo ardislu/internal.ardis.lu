@@ -1,7 +1,10 @@
 {$SITE_HOST} {
 	encode
 	root * /srv/landing-page/public
-	header /config.json Cache-Control "no-cache"
+	@assets path / /index.html /app.js /style.css /manifest.webmanifest *.woff2 *.png *.svg
+	header @assets Cache-Control "private, max-age=31536000"
+	header /config.json Cache-Control "private, max-age=86400"
+	header /sw.js Cache-Control "no-cache"
 	file_server
 	tls /certs/site.crt /certs/site.key
 }

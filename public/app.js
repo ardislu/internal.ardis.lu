@@ -187,7 +187,7 @@ function render({ title, tailnet, machines, providers, groups }) {
 }
 
 try {
-  const response = await fetch('config.json', { cache: 'no-cache' });
+  const response = await fetch('config.json');
   if (!response.ok) { throw new Error(`config.json returned HTTP ${response.status}`); }
   render(await response.json());
   navigator.serviceWorker?.register('sw.js').catch(console.error);

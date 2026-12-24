@@ -4,12 +4,13 @@
 /** @type {WorkerGlobalScope} */
 const scope = self;
 const worker = /** @type {ServiceWorkerGlobalScope} */ (scope);
-const cacheName = 'landing-v5';
+const cacheName = 'landing-v6';
 const staticAssets = [
+  '/', '/style.css', '/app.js', '/manifest.webmanifest',
   '/logo.svg', '/logo-192.png', '/logo.png', '/logo_maskable.png',
   '/inter.woff2', '/raleway.woff2', '/source-code-pro-latin.woff2'
 ];
-const assets = ['/', '/style.css', '/app.js', '/config.json', '/manifest.webmanifest', ...staticAssets];
+const assets = ['/config.json', ...staticAssets];
 
 worker.addEventListener('install', event => {
   event.waitUntil(caches.open(cacheName).then(cache =>
@@ -47,7 +48,7 @@ async function load(event, path) {
     if (cached) { return cached; }
   }
   try {
-    const response = await fetch(path, { cache: 'no-cache', signal: AbortSignal.timeout(3000) });
+    const response = await fetch(path, { cache: event.request.cache, signal: AbortSignal.timeout(3000) });
     if (response.ok && !response.redirected) {
       if (path === '/config.json') { await response.clone().json(); }
       event.waitUntil(cache.put(path, response.clone()));

@@ -58,4 +58,6 @@ See:
 
 ## Cache
 
-Increment `cacheName` in `public/sw.js` when fonts or icons change. The service worker serves these files from cache and checks the network first for the page, scripts, styles, manifest and config.
+Caddy lets browsers cache `config.json` for 24 hours and static files for a year. Config changes need no version bump. Offline clients use the last cached config.
+
+Increment `cacheName` in `public/sw.js` when the page, scripts, styles, manifest, fonts or icons change. The service worker revalidates all files on installation and serves static files from its cache until the version changes.
