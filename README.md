@@ -14,8 +14,8 @@ cd internal.ardis.lu
 2. Create `.env` and `public/config.json`:
 
 ```
-cp -n .env.example .env
-cp -n config.example.json public/config.json
+cp .env.example .env
+cp config.example.json public/config.json
 ```
 
 3. Set `SITE_HOST` in `.env` to the hostname. Caddy expects the TLS certificate in `/etc/ssl/certs/<hostname>.crt` and key in `/etc/ssl/private/<hostname>.key`.
