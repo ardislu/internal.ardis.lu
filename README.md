@@ -4,13 +4,27 @@ My landing page for internal services, heavily based on [homer](https://github.c
 
 ## Setup
 
-Create `public/config.json` from `config.example.json`, then start the server.
+1. Clone the repo:
 
-```sh
-python -m http.server 8765 --bind 127.0.0.1 --directory public
+```
+git clone https://github.com/ardislu/internal.ardis.lu
+cd internal.ardis.lu
 ```
 
-Open http://127.0.0.1:8765/.
+2. Create `.env` and `public/config.json`:
+
+```
+cp -n .env.example .env
+cp -n config.example.json public/config.json
+```
+
+3. Set `SITE_HOST` in `.env` to the hostname. Caddy expects the TLS certificate in `/etc/ssl/certs/<hostname>.crt` and key in `/etc/ssl/private/<hostname>.key`.
+
+4. Start it up:
+
+```
+docker compose up -d
+```
 
 ## Updating content
 

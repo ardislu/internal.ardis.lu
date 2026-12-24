@@ -1,0 +1,13 @@
+services:
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    environment:
+      SITE_HOST: ${SITE_HOST:?Set SITE_HOST in .env}
+    ports:
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - ./public:/srv/landing-page/public:ro
+      - /etc/ssl/certs/${SITE_HOST}.crt:/certs/site.crt:ro
+      - /etc/ssl/private/${SITE_HOST}.key:/certs/site.key:ro

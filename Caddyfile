@@ -1,0 +1,7 @@
+{$SITE_HOST} {
+	encode
+	root * /srv/landing-page/public
+	header /config.json Cache-Control "no-cache"
+	file_server
+	tls /certs/site.crt /certs/site.key
+}
