@@ -1,0 +1,5 @@
+# Development
+
+Target only the latest Chromium release on desktop and mobile. Do not add polyfills or compatibility code for older versions or other browsers.
+
+For local testing, run `python -m http.server 8765 --bind 127.0.0.1 --directory public` and open http://127.0.0.1:8765/.
