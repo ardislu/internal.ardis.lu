@@ -155,7 +155,7 @@ function serviceCard(item) {
     badge.prepend(icon('tag-' + tag));
     title.append(badge);
   }
-  link.append(title, element('small', item.subtitle));
+  link.append(title, element('small', item.subtitle), icon('arrow-right'));
   return link;
 }
 
