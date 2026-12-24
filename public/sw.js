@@ -4,7 +4,7 @@
 /** @type {WorkerGlobalScope} */
 const scope = self;
 const worker = /** @type {ServiceWorkerGlobalScope} */ (scope);
-const cacheName = 'landing-v4';
+const cacheName = 'landing-v5';
 const staticAssets = [
   '/logo.svg', '/logo-192.png', '/logo.png', '/logo_maskable.png',
   '/inter.woff2', '/raleway.woff2', '/source-code-pro-latin.woff2'
