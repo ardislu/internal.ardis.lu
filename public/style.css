@@ -226,20 +226,27 @@ section a {
   text-decoration: none;
   overflow-wrap: anywhere;
 }
+@property --card-hover {
+  syntax: "<percentage>";
+  inherits: false;
+  initial-value: 0%;
+}
 section a::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  transition: background-color 700ms, box-shadow 180ms, transform 180ms;
+  --hover-color: light-dark(hsl(216 40% 95% / .95), hsl(216 15% 22% / .95));
+  background-color: color-mix(in oklab, var(--surface), var(--hover-color) var(--card-hover));
+  transition: --card-hover 700ms, box-shadow 180ms, transform 180ms;
 }
 section a > svg {
   position: absolute;
   right: 14px;
   bottom: 14px;
-  color: var(--muted);
-  transition: color 180ms, translate 180ms;
+  color: color-mix(in oklab, var(--muted), var(--accent) var(--card-hover));
+  transition: --card-hover 180ms, translate 180ms;
 }
 section a::after {
   content: "";
@@ -260,11 +267,11 @@ section a::after {
   section a::after { --ring: 1px }
 }
 section a:is(:hover, :focus-visible)::before {
-  background-color: light-dark(hsl(216 40% 95% / .95), hsl(216 15% 22% / .95));
+  --card-hover: 100%;
   box-shadow: 0 4px 16px #0000001f;
   transition-duration: 250ms, 180ms, 180ms;
 }
-section a:is(:hover, :focus-visible) > svg { color: var(--accent) }
+section a:is(:hover, :focus-visible) > svg { --card-hover: 100% }
 section a:active::before {
   box-shadow: 0 1px 4px #0002;
   transition-duration: 80ms;
