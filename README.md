@@ -2,6 +2,8 @@
 
 My landing page for internal services, heavily based on [homer](https://github.com/homer-dashboard/homer).
 
+Code repository mirrors: [GitHub](https://github.com/ardislu/internal.ardis.lu), [Codeberg](https://codeberg.org/ardislu/internal.ardis.lu), [git.ardis.lu](https://git.ardis.lu/internal.ardis.lu)
+
 ## Setup
 
 1. Clone the repo:
